@@ -27,7 +27,6 @@ Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deplo
 - Run it by hand: GitHub → Actions → "Deploy gwengustin.ch" → Run workflow.
 - Requires repo Settings → Pages → Source = **GitHub Actions**.
 - Custom domain comes from `public/CNAME`.
-- No need to build locally or commit a `docs/` folder anymore.
 
 ### workshop.gwengustin.ch (Netlify)
 
