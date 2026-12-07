@@ -36,12 +36,35 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-### Deploy
+## Deployment
 
-```bash
-ng build --configuration github
-git push
-```
+| Site | Host | Branch | Deploys automatically |
+|---|---|---|---|
+| [gwengustin.ch](https://gwengustin.ch) | GitHub Pages | `main` | Yes, GitHub Actions on push |
+| [workshop.gwengustin.ch](https://workshop.gwengustin.ch) | Netlify | `workshop` | Yes, Netlify on push |
+
+`develop` and feature branches are not deployed.
+
+### gwengustin.ch (GitHub Pages)
+
+Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
+`npm ci` → `npm run build` → copy `index.html` to `404.html` (SPA fallback) → publish `dist/portfolio-git/browser`.
+
+- Run it by hand: GitHub → Actions → "Deploy gwengustin.ch" → Run workflow.
+- Requires repo Settings → Pages → Source = **GitHub Actions**.
+- Custom domain comes from `public/CNAME`.
+- No need to build locally or commit a `docs/` folder anymore.
+
+### workshop.gwengustin.ch (Netlify)
+
+Configured in the Netlify UI (not in the repo):
+
+- Production branch: `workshop` (only this branch deploys)
+- Build command: `npm run build`
+- Publish directory: `dist/portfolio-git/browser`
+- Deploy previews: pull requests against `workshop`
+
+`netlify.toml` only contains the SPA redirect (`/* → /`).
 
 ## Backlog (todo)
 
